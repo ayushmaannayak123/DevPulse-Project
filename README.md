@@ -1,6 +1,6 @@
 # DevPulse
 
-**A capstone reference implementation combining MCP, a ReAct agent, LangGraph multi-agent orchestration, and an A2A Agent Card — all backed by the real, live GitHub REST API.**
+**A reference implementation combining MCP, a ReAct agent, LangGraph multi-agent orchestration, and an A2A Agent Card — all backed by the real, live GitHub REST API.**
 
 Every tool call in this project genuinely hits `api.github.com`. No mock data — real responses, real rate limits, real error handling.
 
@@ -46,8 +46,8 @@ The project is built in five phases, each runnable and testable independently.
 ## Setup
 
 ```bash
-git clone <your-repo-url>
-cd devpulse
+git clone https://github.com/ayushmaannayak123/DevPulse-Project.git
+cd DevPulse-Project
 
 python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -220,4 +220,4 @@ environment variables as your local `server/.env`.
 
 ## License
 
-MIT — do whatever you want with this.
+MIT. See [LICENSE](LICENSE).
