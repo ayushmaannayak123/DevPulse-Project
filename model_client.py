@@ -8,6 +8,10 @@ Local Ollama (default, free) or cloud Groq -- same interface either way.
 import os
 import sys
 
+from dotenv import load_dotenv
+
+load_dotenv()  # read .env; variables that are already set win
+
 
 def get_client_and_model():
     """Returns (client, model_name, backend). `client` exposes
