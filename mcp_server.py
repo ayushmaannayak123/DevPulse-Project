@@ -10,9 +10,11 @@ to api.github.com -- no mock data.
 import os
 import sys
 import httpx
+from dotenv import load_dotenv
 from mcp.server.fastmcp import FastMCP
 
 # -- SETUP ---------------------------------------------------------------
+load_dotenv()  # read .env; variables that are already set win
 mcp = FastMCP("DevPulse GitHub Intelligence Server")
 
 GITHUB_API = "https://api.github.com"
