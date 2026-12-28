@@ -16,3 +16,8 @@ env/
 # OS
 .DS_Store
 Thumbs.db
+
+# Web app
+*.db
+web/evals/results/
+.pytest_cache/
