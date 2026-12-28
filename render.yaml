@@ -1,0 +1,22 @@
+# Free deployment of the DevPulse web app. Steps are in web/README.md.
+services:
+  - type: web
+    name: devpulse
+    runtime: docker
+    plan: free
+    dockerfilePath: ./web/Dockerfile
+    dockerContext: ./web
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL          # from Neon
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TRUST_PROXY
+        value: "true"
+      - key: RATE_LIMIT_PER_HOUR   # one visitor: about 20 new searches an hour
+        value: "100"
+      - key: DAILY_BUDGET          # everyone: about 120 new searches a day
+        value: "600"

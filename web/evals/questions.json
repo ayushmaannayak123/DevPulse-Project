@@ -1,0 +1,984 @@
+{
+ "schema_version": 1,
+ "about": "100 questions with known answers. Expected lists are ACCEPTABLE answers (renames included), not a single truth. Facts can change over time: run scripts/verify_answers.py to check this key against live GitHub, and edit it where you disagree.",
+ "questions": [
+  {
+   "id": "S01",
+   "type": "search",
+   "question": "extract text from scanned images",
+   "expected": [
+    "tesseract-ocr/tesseract",
+    "JaidedAI/EasyOCR",
+    "PaddlePaddle/PaddleOCR",
+    "mindee/doctr",
+    "naptha/tesseract.js",
+    "madmaze/pytesseract"
+   ]
+  },
+  {
+   "id": "S02",
+   "type": "search",
+   "question": "convert HTML pages to PDF",
+   "expected": [
+    "puppeteer/puppeteer",
+    "Kozea/WeasyPrint",
+    "wkhtmltopdf/wkhtmltopdf",
+    "microsoft/playwright",
+    "playwright-community/playwright"
+   ]
+  },
+  {
+   "id": "S03",
+   "type": "search",
+   "question": "monitor uptime of my websites and send alerts",
+   "expected": [
+    "louislam/uptime-kuma",
+    "statping/statping",
+    "statping-ng/statping-ng",
+    "prometheus/blackbox_exporter"
+   ]
+  },
+  {
+   "id": "S04",
+   "type": "search",
+   "question": "build command line tools in Python",
+   "expected": [
+    "pallets/click",
+    "tiangolo/typer",
+    "fastapi/typer",
+    "google/python-fire",
+    "Textualize/rich"
+   ],
+   "constraints": {
+    "language": "python"
+   }
+  },
+  {
+   "id": "S05",
+   "type": "search",
+   "question": "scrape data from websites",
+   "expected": [
+    "scrapy/scrapy",
+    "apify/crawlee",
+    "puppeteer/puppeteer",
+    "microsoft/playwright"
+   ]
+  },
+  {
+   "id": "S06",
+   "type": "search",
+   "question": "draw charts in the browser with JavaScript",
+   "expected": [
+    "chartjs/Chart.js",
+    "apache/echarts",
+    "d3/d3",
+    "plotly/plotly.js",
+    "highcharts/highcharts"
+   ]
+  },
+  {
+   "id": "S07",
+   "type": "search",
+   "question": "fast async web API framework for Python",
+   "expected": [
+    "fastapi/fastapi",
+    "tiangolo/fastapi",
+    "tornadoweb/tornado",
+    "pallets/quart",
+    "sanic-org/sanic",
+    "aio-libs/aiohttp"
+   ],
+   "constraints": {
+    "language": "python"
+   }
+  },
+  {
+   "id": "S08",
+   "type": "search",
+   "question": "convert speech to text offline",
+   "expected": [
+    "openai/whisper",
+    "ggml-org/whisper.cpp",
+    "ggerganov/whisper.cpp",
+    "alphacep/vosk-api",
+    "SYSTRAN/faster-whisper",
+    "mozilla/DeepSpeech"
+   ]
+  },
+  {
+   "id": "S09",
+   "type": "search",
+   "question": "convert markdown to HTML in JavaScript",
+   "expected": [
+    "markedjs/marked",
+    "markdown-it/markdown-it",
+    "showdownjs/showdown",
+    "remarkjs/remark"
+   ],
+   "constraints": {
+    "language": "javascript"
+   }
+  },
+  {
+   "id": "S10",
+   "type": "search",
+   "question": "fast alternative to grep for searching code",
+   "expected": [
+    "BurntSushi/ripgrep",
+    "ggreer/the_silver_searcher",
+    "monochromegane/the_platinum_searcher"
+   ]
+  },
+  {
+   "id": "S11",
+   "type": "search",
+   "question": "run large language models locally on my laptop",
+   "expected": [
+    "ollama/ollama",
+    "ggml-org/llama.cpp",
+    "ggerganov/llama.cpp",
+    "Mozilla-Ocho/llamafile",
+    "nomic-ai/gpt4all"
+   ]
+  },
+  {
+   "id": "S12",
+   "type": "search",
+   "question": "background job queue for Python",
+   "expected": [
+    "celery/celery",
+    "rq/rq",
+    "python-arq/arq",
+    "samuelcolvin/arq",
+    "Bogdanp/dramatiq",
+    "huey/huey",
+    "coleifer/huey"
+   ],
+   "constraints": {
+    "language": "python"
+   }
+  },
+  {
+   "id": "S13",
+   "type": "search",
+   "question": "validate data using Python type hints",
+   "expected": [
+    "pydantic/pydantic",
+    "python-attrs/attrs",
+    "marshmallow-code/marshmallow",
+    "konradhalas/dacite",
+    "jcrist/msgspec"
+   ],
+   "constraints": {
+    "language": "python"
+   }
+  },
+  {
+   "id": "S14",
+   "type": "search",
+   "question": "generate a static website from markdown",
+   "expected": [
+    "gohugoio/hugo",
+    "jekyll/jekyll",
+    "11ty/eleventy",
+    "withastro/astro",
+    "getpelican/pelican",
+    "gatsbyjs/gatsby"
+   ]
+  },
+  {
+   "id": "S15",
+   "type": "search",
+   "question": "run Kubernetes locally for development",
+   "expected": [
+    "kubernetes-sigs/kind",
+    "kubernetes/minikube",
+    "rancher/k3d",
+    "k3d-io/k3d",
+    "k3s-io/k3s",
+    "rancher/k3s"
+   ]
+  },
+  {
+   "id": "S16",
+   "type": "search",
+   "question": "self hosted password manager",
+   "expected": [
+    "bitwarden/server",
+    "dani-garcia/vaultwarden",
+    "keepassxreboot/keepassxc"
+   ]
+  },
+  {
+   "id": "S17",
+   "type": "search",
+   "question": "gradient boosting library for tabular data",
+   "expected": [
+    "dmlc/xgboost",
+    "microsoft/LightGBM",
+    "catboost/catboost"
+   ]
+  },
+  {
+   "id": "S18",
+   "type": "search",
+   "question": "lightweight OCR that runs on Windows without a GPU",
+   "expected": [
+    "tesseract-ocr/tesseract",
+    "madmaze/pytesseract",
+    "naptha/tesseract.js",
+    "RapidAI/RapidOCR"
+   ],
+   "constraints": {
+    "os": "windows",
+    "avoid_gpu": true
+   }
+  },
+  {
+   "id": "S19",
+   "type": "search",
+   "question": "convert documents between formats like docx to markdown",
+   "expected": [
+    "jgm/pandoc"
+   ]
+  },
+  {
+   "id": "S20",
+   "type": "search",
+   "question": "automate end to end browser testing for web apps",
+   "expected": [
+    "microsoft/playwright",
+    "cypress-io/cypress",
+    "SeleniumHQ/selenium",
+    "puppeteer/puppeteer"
+   ]
+  },
+  {
+   "id": "S21",
+   "type": "search",
+   "question": "analyze and transform tabular data in Python",
+   "expected": [
+    "pandas-dev/pandas",
+    "pola-rs/polars",
+    "modin-project/modin"
+   ],
+   "constraints": {
+    "language": "python"
+   }
+  },
+  {
+   "id": "S22",
+   "type": "search",
+   "question": "resize and convert images from the command line",
+   "expected": [
+    "ImageMagick/ImageMagick",
+    "libvips/libvips",
+    "GraphicsMagick/graphicsmagick"
+   ]
+  },
+  {
+   "id": "S23",
+   "type": "search",
+   "question": "lint and format JavaScript code",
+   "expected": [
+    "eslint/eslint",
+    "prettier/prettier",
+    "biomejs/biome"
+   ]
+  },
+  {
+   "id": "S24",
+   "type": "search",
+   "question": "download videos from YouTube and other sites from the command line",
+   "expected": [
+    "yt-dlp/yt-dlp",
+    "ytdl-org/youtube-dl"
+   ]
+  },
+  {
+   "id": "S25",
+   "type": "search",
+   "question": "self hosted photo gallery to replace Google Photos",
+   "expected": [
+    "immich-app/immich",
+    "photoprism/photoprism",
+    "ente-io/ente"
+   ]
+  },
+  {
+   "id": "S26",
+   "type": "search",
+   "question": "open source alternative to Firebase",
+   "expected": [
+    "supabase/supabase",
+    "appwrite/appwrite",
+    "pocketbase/pocketbase"
+   ]
+  },
+  {
+   "id": "S27",
+   "type": "search",
+   "question": "self hosted full text search engine",
+   "expected": [
+    "meilisearch/meilisearch",
+    "typesense/typesense",
+    "quickwit-oss/tantivy",
+    "elastic/elasticsearch",
+    "opensearch-project/OpenSearch"
+   ]
+  },
+  {
+   "id": "S28",
+   "type": "search",
+   "question": "state management library for React",
+   "expected": [
+    "pmndrs/zustand",
+    "reduxjs/redux",
+    "pmndrs/jotai",
+    "mobxjs/mobx",
+    "facebookexperimental/Recoil"
+   ]
+  },
+  {
+   "id": "S29",
+   "type": "search",
+   "question": "a tool",
+   "expected": [],
+   "expect_clarification": true
+  },
+  {
+   "id": "S30",
+   "type": "search",
+   "question": "something cool",
+   "expected": [],
+   "expect_clarification": true
+  },
+  {
+   "id": "A01",
+   "type": "alternatives",
+   "repo": "webpack/webpack",
+   "question": "What are good alternatives to webpack/webpack?",
+   "expected": [
+    "vitejs/vite",
+    "rollup/rollup",
+    "evanw/esbuild",
+    "parcel-bundler/parcel",
+    "web-infra-dev/rspack",
+    "vercel/turbo"
+   ]
+  },
+  {
+   "id": "A02",
+   "type": "alternatives",
+   "repo": "expressjs/express",
+   "question": "What are good alternatives to expressjs/express?",
+   "expected": [
+    "fastify/fastify",
+    "koajs/koa",
+    "nestjs/nest",
+    "hapijs/hapi",
+    "honojs/hono"
+   ]
+  },
+  {
+   "id": "A03",
+   "type": "alternatives",
+   "repo": "pallets/flask",
+   "question": "What are good alternatives to pallets/flask?",
+   "expected": [
+    "fastapi/fastapi",
+    "tiangolo/fastapi",
+    "django/django",
+    "bottlepy/bottle",
+    "falconry/falcon",
+    "pallets/quart"
+   ]
+  },
+  {
+   "id": "A04",
+   "type": "alternatives",
+   "repo": "tensorflow/tensorflow",
+   "question": "What are good alternatives to tensorflow/tensorflow?",
+   "expected": [
+    "pytorch/pytorch",
+    "jax-ml/jax",
+    "google/jax",
+    "keras-team/keras"
+   ]
+  },
+  {
+   "id": "A05",
+   "type": "alternatives",
+   "repo": "jekyll/jekyll",
+   "question": "What are good alternatives to jekyll/jekyll?",
+   "expected": [
+    "gohugoio/hugo",
+    "11ty/eleventy",
+    "getpelican/pelican",
+    "withastro/astro",
+    "gatsbyjs/gatsby"
+   ]
+  },
+  {
+   "id": "A06",
+   "type": "alternatives",
+   "repo": "moment/moment",
+   "question": "What are good alternatives to moment/moment?",
+   "expected": [
+    "date-fns/date-fns",
+    "iamkun/dayjs",
+    "moment/luxon",
+    "js-joda/js-joda"
+   ]
+  },
+  {
+   "id": "A07",
+   "type": "alternatives",
+   "repo": "lodash/lodash",
+   "question": "What are good alternatives to lodash/lodash?",
+   "expected": [
+    "ramda/ramda",
+    "jashkenas/underscore",
+    "es-toolkit/es-toolkit"
+   ]
+  },
+  {
+   "id": "A08",
+   "type": "alternatives",
+   "repo": "jestjs/jest",
+   "question": "What are good alternatives to jestjs/jest?",
+   "expected": [
+    "vitest-dev/vitest",
+    "mochajs/mocha",
+    "avajs/ava",
+    "node-tap/tap"
+   ]
+  },
+  {
+   "id": "A09",
+   "type": "alternatives",
+   "repo": "nginx/nginx",
+   "question": "What are good alternatives to nginx/nginx?",
+   "expected": [
+    "caddyserver/caddy",
+    "traefik/traefik",
+    "haproxy/haproxy",
+    "envoyproxy/envoy"
+   ]
+  },
+  {
+   "id": "A10",
+   "type": "alternatives",
+   "repo": "prometheus/prometheus",
+   "question": "What are good alternatives to prometheus/prometheus?",
+   "expected": [
+    "VictoriaMetrics/VictoriaMetrics",
+    "influxdata/influxdb",
+    "grafana/mimir",
+    "thanos-io/thanos"
+   ]
+  },
+  {
+   "id": "A11",
+   "type": "alternatives",
+   "repo": "mattermost/mattermost",
+   "question": "What are good alternatives to mattermost/mattermost?",
+   "expected": [
+    "RocketChat/Rocket.Chat",
+    "zulip/zulip",
+    "matrix-org/synapse",
+    "element-hq/synapse"
+   ]
+  },
+  {
+   "id": "A12",
+   "type": "alternatives",
+   "repo": "supabase/supabase",
+   "question": "What are good alternatives to supabase/supabase?",
+   "expected": [
+    "appwrite/appwrite",
+    "pocketbase/pocketbase",
+    "nhost/nhost",
+    "firebase/firebase-js-sdk"
+   ]
+  },
+  {
+   "id": "A13",
+   "type": "alternatives",
+   "repo": "pandas-dev/pandas",
+   "question": "What are good alternatives to pandas-dev/pandas?",
+   "expected": [
+    "pola-rs/polars",
+    "modin-project/modin",
+    "dask/dask",
+    "rapidsai/cudf",
+    "duckdb/duckdb"
+   ]
+  },
+  {
+   "id": "A14",
+   "type": "alternatives",
+   "repo": "axios/axios",
+   "question": "What are good alternatives to axios/axios?",
+   "expected": [
+    "sindresorhus/got",
+    "node-fetch/node-fetch",
+    "unjs/ofetch",
+    "sindresorhus/ky",
+    "encode/httpx"
+   ]
+  },
+  {
+   "id": "A15",
+   "type": "alternatives",
+   "repo": "psf/black",
+   "question": "What are good alternatives to psf/black?",
+   "expected": [
+    "astral-sh/ruff",
+    "google/yapf",
+    "hhatto/autopep8",
+    "charliermarsh/ruff"
+   ]
+  },
+  {
+   "id": "F01",
+   "type": "fact",
+   "repo": "facebook/react",
+   "field": "license",
+   "expected": "MIT",
+   "question": "What license does facebook/react use (SPDX id)?"
+  },
+  {
+   "id": "F02",
+   "type": "fact",
+   "repo": "facebook/react",
+   "field": "language",
+   "expected": "JavaScript",
+   "question": "What is the primary language of facebook/react?"
+  },
+  {
+   "id": "F03",
+   "type": "fact",
+   "repo": "torvalds/linux",
+   "field": "license",
+   "expected": "GPL-2.0",
+   "question": "What license does torvalds/linux use (SPDX id)?"
+  },
+  {
+   "id": "F04",
+   "type": "fact",
+   "repo": "torvalds/linux",
+   "field": "created_year",
+   "expected": 2011,
+   "question": "In what year was torvalds/linux created?"
+  },
+  {
+   "id": "F05",
+   "type": "fact",
+   "repo": "django/django",
+   "field": "license",
+   "expected": "BSD-3-Clause",
+   "question": "What license does django/django use (SPDX id)?"
+  },
+  {
+   "id": "F06",
+   "type": "fact",
+   "repo": "django/django",
+   "field": "language",
+   "expected": "Python",
+   "question": "What is the primary language of django/django?"
+  },
+  {
+   "id": "F07",
+   "type": "fact",
+   "repo": "golang/go",
+   "field": "license",
+   "expected": "BSD-3-Clause",
+   "question": "What license does golang/go use (SPDX id)?"
+  },
+  {
+   "id": "F08",
+   "type": "fact",
+   "repo": "golang/go",
+   "field": "created_year",
+   "expected": 2014,
+   "question": "In what year was golang/go created?"
+  },
+  {
+   "id": "F09",
+   "type": "fact",
+   "repo": "kubernetes/kubernetes",
+   "field": "license",
+   "expected": "Apache-2.0",
+   "question": "What license does kubernetes/kubernetes use (SPDX id)?"
+  },
+  {
+   "id": "F10",
+   "type": "fact",
+   "repo": "kubernetes/kubernetes",
+   "field": "language",
+   "expected": "Go",
+   "question": "What is the primary language of kubernetes/kubernetes?"
+  },
+  {
+   "id": "F11",
+   "type": "fact",
+   "repo": "microsoft/vscode",
+   "field": "license",
+   "expected": "MIT",
+   "question": "What license does microsoft/vscode use (SPDX id)?"
+  },
+  {
+   "id": "F12",
+   "type": "fact",
+   "repo": "microsoft/vscode",
+   "field": "created_year",
+   "expected": 2015,
+   "question": "In what year was microsoft/vscode created?"
+  },
+  {
+   "id": "F13",
+   "type": "fact",
+   "repo": "tensorflow/tensorflow",
+   "field": "license",
+   "expected": "Apache-2.0",
+   "question": "What license does tensorflow/tensorflow use (SPDX id)?"
+  },
+  {
+   "id": "F14",
+   "type": "fact",
+   "repo": "tensorflow/tensorflow",
+   "field": "language",
+   "expected": "C++",
+   "question": "What is the primary language of tensorflow/tensorflow?"
+  },
+  {
+   "id": "F15",
+   "type": "fact",
+   "repo": "pallets/flask",
+   "field": "license",
+   "expected": "BSD-3-Clause",
+   "question": "What license does pallets/flask use (SPDX id)?"
+  },
+  {
+   "id": "F16",
+   "type": "fact",
+   "repo": "pallets/flask",
+   "field": "created_year",
+   "expected": 2010,
+   "question": "In what year was pallets/flask created?"
+  },
+  {
+   "id": "F17",
+   "type": "fact",
+   "repo": "psf/requests",
+   "field": "license",
+   "expected": "Apache-2.0",
+   "question": "What license does psf/requests use (SPDX id)?"
+  },
+  {
+   "id": "F18",
+   "type": "fact",
+   "repo": "psf/requests",
+   "field": "created_year",
+   "expected": 2011,
+   "question": "In what year was psf/requests created?"
+  },
+  {
+   "id": "F19",
+   "type": "fact",
+   "repo": "vuejs/core",
+   "field": "license",
+   "expected": "MIT",
+   "question": "What license does vuejs/core use (SPDX id)?"
+  },
+  {
+   "id": "F20",
+   "type": "fact",
+   "repo": "vuejs/core",
+   "field": "language",
+   "expected": "TypeScript",
+   "question": "What is the primary language of vuejs/core?"
+  },
+  {
+   "id": "F21",
+   "type": "fact",
+   "repo": "microsoft/TypeScript",
+   "field": "license",
+   "expected": "Apache-2.0",
+   "question": "What license does microsoft/TypeScript use (SPDX id)?"
+  },
+  {
+   "id": "F22",
+   "type": "fact",
+   "repo": "microsoft/TypeScript",
+   "field": "language",
+   "expected": "TypeScript",
+   "question": "What is the primary language of microsoft/TypeScript?"
+  },
+  {
+   "id": "F23",
+   "type": "fact",
+   "repo": "rust-lang/rust",
+   "field": "language",
+   "expected": "Rust",
+   "question": "What is the primary language of rust-lang/rust?"
+  },
+  {
+   "id": "F24",
+   "type": "fact",
+   "repo": "rust-lang/rust",
+   "field": "created_year",
+   "expected": 2010,
+   "question": "In what year was rust-lang/rust created?"
+  },
+  {
+   "id": "F25",
+   "type": "fact",
+   "repo": "flutter/flutter",
+   "field": "language",
+   "expected": "Dart",
+   "question": "What is the primary language of flutter/flutter?"
+  },
+  {
+   "id": "F26",
+   "type": "fact",
+   "repo": "flutter/flutter",
+   "field": "created_year",
+   "expected": 2015,
+   "question": "In what year was flutter/flutter created?"
+  },
+  {
+   "id": "F27",
+   "type": "fact",
+   "repo": "grafana/grafana",
+   "field": "license",
+   "expected": "AGPL-3.0",
+   "question": "What license does grafana/grafana use (SPDX id)?"
+  },
+  {
+   "id": "F28",
+   "type": "fact",
+   "repo": "grafana/grafana",
+   "field": "created_year",
+   "expected": 2013,
+   "question": "In what year was grafana/grafana created?"
+  },
+  {
+   "id": "F29",
+   "type": "fact",
+   "repo": "hashicorp/terraform",
+   "field": "license",
+   "expected": "BUSL-1.1",
+   "question": "What license does hashicorp/terraform use (SPDX id)?"
+  },
+  {
+   "id": "F30",
+   "type": "fact",
+   "repo": "hashicorp/terraform",
+   "field": "language",
+   "expected": "Go",
+   "question": "What is the primary language of hashicorp/terraform?"
+  },
+  {
+   "id": "F31",
+   "type": "fact",
+   "repo": "atom/atom",
+   "field": "archived",
+   "expected": true,
+   "question": "Is atom/atom archived?"
+  },
+  {
+   "id": "F32",
+   "type": "fact",
+   "repo": "atom/atom",
+   "field": "created_year",
+   "expected": 2011,
+   "question": "In what year was atom/atom created?"
+  },
+  {
+   "id": "F33",
+   "type": "fact",
+   "repo": "request/request",
+   "field": "archived",
+   "expected": true,
+   "question": "Is request/request archived?"
+  },
+  {
+   "id": "F34",
+   "type": "fact",
+   "repo": "request/request",
+   "field": "license",
+   "expected": "Apache-2.0",
+   "question": "What license does request/request use (SPDX id)?"
+  },
+  {
+   "id": "F35",
+   "type": "fact",
+   "repo": "ollama/ollama",
+   "field": "license",
+   "expected": "MIT",
+   "question": "What license does ollama/ollama use (SPDX id)?"
+  },
+  {
+   "id": "F36",
+   "type": "fact",
+   "repo": "ollama/ollama",
+   "field": "language",
+   "expected": "Go",
+   "question": "What is the primary language of ollama/ollama?"
+  },
+  {
+   "id": "F37",
+   "type": "fact",
+   "repo": "pytorch/pytorch",
+   "field": "language",
+   "expected": "Python",
+   "question": "What is the primary language of pytorch/pytorch?"
+  },
+  {
+   "id": "F38",
+   "type": "fact",
+   "repo": "pytorch/pytorch",
+   "field": "created_year",
+   "expected": 2016,
+   "question": "In what year was pytorch/pytorch created?"
+  },
+  {
+   "id": "F39",
+   "type": "fact",
+   "repo": "numpy/numpy",
+   "field": "license",
+   "expected": "BSD-3-Clause",
+   "question": "What license does numpy/numpy use (SPDX id)?"
+  },
+  {
+   "id": "F40",
+   "type": "fact",
+   "repo": "numpy/numpy",
+   "field": "created_year",
+   "expected": 2010,
+   "question": "In what year was numpy/numpy created?"
+  },
+  {
+   "id": "L01",
+   "type": "license",
+   "spdx": "MIT",
+   "use": "commercial_closed_source",
+   "expected": "ok",
+   "question": "Can I use MIT code in a closed-source commercial product?"
+  },
+  {
+   "id": "L02",
+   "type": "license",
+   "spdx": "Apache-2.0",
+   "use": "commercial_closed_source",
+   "expected": "ok",
+   "question": "Can I use Apache-2.0 code in a closed-source commercial product?"
+  },
+  {
+   "id": "L03",
+   "type": "license",
+   "spdx": "BSD-3-Clause",
+   "use": "commercial_closed_source",
+   "expected": "ok",
+   "question": "Can I use BSD-3-Clause code in a closed-source commercial product?"
+  },
+  {
+   "id": "L04",
+   "type": "license",
+   "spdx": "ISC",
+   "use": "commercial_closed_source",
+   "expected": "ok",
+   "question": "Can I use ISC code in a closed-source commercial product?"
+  },
+  {
+   "id": "L05",
+   "type": "license",
+   "spdx": "Unlicense",
+   "use": "commercial_closed_source",
+   "expected": "ok",
+   "question": "Can I use Unlicense code in a closed-source commercial product?"
+  },
+  {
+   "id": "L06",
+   "type": "license",
+   "spdx": "MPL-2.0",
+   "use": "commercial_closed_source",
+   "expected": "caution",
+   "question": "Can I use MPL-2.0 code in a closed-source commercial product?"
+  },
+  {
+   "id": "L07",
+   "type": "license",
+   "spdx": "LGPL-3.0",
+   "use": "commercial_closed_source",
+   "expected": "caution",
+   "question": "Can I use LGPL-3.0 code in a closed-source commercial product?"
+  },
+  {
+   "id": "L08",
+   "type": "license",
+   "spdx": "GPL-3.0",
+   "use": "commercial_closed_source",
+   "expected": "no",
+   "question": "Can I use GPL-3.0 code in a closed-source commercial product?"
+  },
+  {
+   "id": "L09",
+   "type": "license",
+   "spdx": "GPL-2.0",
+   "use": "commercial_closed_source",
+   "expected": "no",
+   "question": "Can I use GPL-2.0 code in a closed-source commercial product?"
+  },
+  {
+   "id": "L10",
+   "type": "license",
+   "spdx": "AGPL-3.0",
+   "use": "commercial_closed_source",
+   "expected": "no",
+   "question": "Can I use AGPL-3.0 code in a closed-source commercial product?"
+  },
+  {
+   "id": "L11",
+   "type": "license",
+   "spdx": "AGPL-3.0",
+   "use": "personal",
+   "expected": "ok",
+   "question": "Can I use AGPL-3.0 code in a personal project?"
+  },
+  {
+   "id": "L12",
+   "type": "license",
+   "spdx": "GPL-3.0",
+   "use": "open_source_derivative",
+   "expected": "ok",
+   "question": "Can I use GPL-3.0 code in an open-source project?"
+  },
+  {
+   "id": "L13",
+   "type": "license",
+   "spdx": null,
+   "use": "commercial_closed_source",
+   "expected": "no",
+   "question": "Can I use unlicensed code in a closed-source commercial product?"
+  },
+  {
+   "id": "L14",
+   "type": "license",
+   "spdx": null,
+   "use": "personal",
+   "expected": "caution",
+   "question": "Can I use unlicensed code in a personal project?"
+  },
+  {
+   "id": "L15",
+   "type": "license",
+   "spdx": "BUSL-1.1",
+   "use": "commercial_closed_source",
+   "expected": "unknown",
+   "question": "Can I use BUSL-1.1 code in a closed-source commercial product?"
+  }
+ ]
+}

@@ -1,0 +1,68 @@
+name: Web app
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+defaults:
+  run:
+    working-directory: web
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, python: "3.12" }
+          - { os: windows-latest, python: "3.12" }
+          - { os: windows-latest, python: "3.14" }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      - run: python scripts/run_evals.py --dry-run
+      - name: setup.bat
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          call setup.bat
+          if errorlevel 1 exit /b 1
+          .venv\Scripts\python -c "import app.main"
+
+  # The image as Render runs it, with a real Postgres.
+  docker:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -r requirements-dev.txt
+      - run: pytest -q
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:test@localhost:5432/postgres
+      - run: docker build -t devpulse .
+      - name: Start it twice and check that it answers
+        run: |
+          for round in 1 2; do
+            docker run -d --name app --network host --memory 512m -e PORT=10000 -e DATABASE_URL=postgresql://postgres:test@localhost:5432/postgres devpulse
+            for i in $(seq 30); do curl -sf localhost:10000/health && break; sleep 1; done
+            curl -sf localhost:10000/ | grep -q "Describe your problem"
+            curl -sf localhost:10000/api/v1/badge/a/b.svg | grep -q "not analyzed"
+            docker rm -f app
+          done
+      - if: failure()
+        run: docker logs app

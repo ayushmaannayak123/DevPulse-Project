@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DevPulse: describe a problem in plain words and get ranked, evidence-checked GitHub repositories with honest health scores.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233b4cca'/%3E%3Cpath d='M4 17h6l3-8 5 15 3-7h7' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>DevPulse: find the right GitHub repo for your problem</title>
+<style>
+:root{--bg:#f1f3f8;--ink:#172036;--mute:#515b70;--surf:#fff;--line:#c9cfdf;--acc:#3b4cca;--acc-ink:#fff;--good:#14704a;--warn:#9a4308;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1320;--ink:#e7eaf3;--mute:#a4adc2;--surf:#181d2e;--line:#4a5478;--acc:#9aa8ff;--acc-ink:#0f1320;--good:#5fd09a;--warn:#f4ac6a;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.skip{position:absolute;left:.5rem;top:-4rem;background:var(--acc);color:var(--acc-ink);padding:.6rem 1rem;border-radius:8px;z-index:10;font-weight:700}
+.skip:focus{top:.5rem}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+header.top,main,footer{max-width:780px;margin:0 auto;padding-left:20px;padding-right:20px}
+header.top{padding-top:1.1rem;display:flex;align-items:center;gap:.6rem}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.2rem;display:flex;align-items:center;gap:.5rem}
+.brand svg{width:1.6rem;height:1.6rem}
+main{padding-top:clamp(20px,5vw,48px);padding-bottom:60px}
+h1{font-size:clamp(2rem,6vw,3.1rem);line-height:1.08;letter-spacing:-.035em;margin:0 0 .6rem;font-weight:800}
+.sub{color:var(--mute);margin:0 0 1.6rem;max-width:58ch}
+textarea{width:100%;min-height:7.5rem;resize:vertical;font:inherit;font-size:1.2rem;line-height:1.45;padding:1rem 1.1rem;border:2px solid var(--ink);border-radius:14px;background:var(--surf);color:var(--ink)}
+textarea::placeholder{color:var(--mute);opacity:1}
+label.big{display:block;font-weight:700;margin-bottom:.4rem}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:.5rem .9rem;min-height:44px}
+button:hover:not(:disabled){background:var(--surf)}
+button.go{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700;padding:.65rem 1.4rem;font-size:1.05rem}
+button.go:hover:not(:disabled){background:var(--acc);filter:brightness(1.08)}
+button:disabled{opacity:.6;cursor:not-allowed}
+.chip{border-style:dashed;border-color:var(--mute);color:var(--mute);font-size:.92rem}
+.chip:hover{color:var(--ink);border-color:var(--ink)}
+details.opts{margin-top:1rem}
+details.opts>summary{cursor:pointer;color:var(--mute);min-height:44px;display:flex;align-items:center}
+fieldset{border:0;padding:0;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;margin-top:.5rem}
+label.f{display:flex;flex-direction:column;gap:.25rem;font-size:.9rem;color:var(--mute)}
+input[type=text],select{font:inherit;padding:.5rem .6rem;min-height:44px;border:1.5px solid var(--mute);border-radius:8px;background:var(--surf);color:var(--ink)}
+label.chk{flex-direction:row;align-items:center;gap:.6rem;min-height:44px;align-self:end;color:var(--ink)}
+input[type=checkbox]{width:1.35rem;height:1.35rem;accent-color:var(--acc)}
+#status{margin:1.4rem 0 0;color:var(--mute);min-height:1.6em}
+#status.err{color:var(--warn);font-weight:600}
+#results-heading{font-size:1.2rem;margin:2rem 0 .2rem}
+#results-heading:focus{outline:none}
+.banner{margin:1.2rem 0;padding:.7rem 1rem;border:1px solid var(--line);border-radius:10px;background:var(--surf)}
+.pick{margin:1.2rem 0 .4rem;padding:1rem 1.2rem;border-left:5px solid var(--acc);background:var(--surf);border-radius:0 12px 12px 0}
+.pick strong{display:block;margin-bottom:.2rem}
+.warn{color:var(--warn);font-size:.92rem;margin:.3rem 0}
+ol.list{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:2.2rem 1fr auto;gap:0 .9rem;padding:1.3rem 0;border-top:1px solid var(--line)}
+.rank{font-size:1.6rem;font-weight:800;color:var(--mute);line-height:1.1}
+.item:first-child .rank{color:var(--acc)}
+.name{font-size:1.15rem;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.name:hover{text-decoration:none}
+.meta{color:var(--mute);font-size:.9rem}
+.total{text-align:right}
+.total strong{font-size:1.9rem;line-height:1;font-weight:800;letter-spacing:-.03em;display:block}
+.total span{display:block;font-size:.8rem;color:var(--mute)}
+.why{margin:.45rem 0}
+.flag{color:var(--warn);font-size:.92rem;margin:.2rem 0}
+.evid{font-size:.88rem;color:var(--mute);margin:.2rem 0}
+.evid.no{color:var(--warn)}
+ul.bars{list-style:none;margin:.7rem 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.3rem 1.2rem}
+.bars li{display:grid;grid-template-columns:7.4rem 1fr 2.6rem;gap:.5rem;align-items:center;font-size:.85rem;color:var(--mute)}
+.bars i{height:8px;border-radius:4px;background:var(--line);position:relative;overflow:hidden}
+.bars i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--acc)}
+.bars b{color:var(--ink);text-align:right}
+details.why-scores{margin:.3rem 0}
+details.why-scores summary{cursor:pointer;color:var(--mute);font-size:.9rem;min-height:32px}
+details.why-scores ul{margin:.3rem 0 .5rem;padding-left:1.1rem;font-size:.88rem;color:var(--mute)}
+.acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem;align-items:center}
+label.cmp{display:flex;align-items:center;gap:.5rem;min-height:44px;font-size:.92rem;cursor:pointer}
+.deep{grid-column:2/-1;margin-top:.8rem;padding:1rem 1.1rem;background:var(--surf);border:1px solid var(--line);border-radius:12px;font-size:.96rem}
+.deep h3{font-size:1rem;margin:1.1rem 0 .3rem}
+.deep h3:first-child{margin-top:0}
+.deep ul,.deep ol{margin:.2rem 0;padding-left:1.2rem}
+.guide{margin-top:.9rem;padding-top:.3rem;border-top:1px dashed var(--line)}
+.ok{color:var(--good);font-weight:600}.bad{color:var(--warn);font-weight:600}
+.verdict{display:inline-block;padding:.15rem .7rem;border-radius:999px;border:1.5px solid currentColor;font-weight:700}
+#cmpbar{position:sticky;bottom:0;margin-top:1.2rem;padding:.7rem 0;background:var(--bg);border-top:1px solid var(--line);display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--surf)}
+caption{text-align:left;font-weight:700;padding:.5rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+thead th{background:var(--bg)}
+.tablewrap{overflow-x:auto}
+td.best{font-weight:800}
+.sharebox{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.sharebox input{flex:1 1 260px}
+#saved h2{font-size:1.1rem;margin:2rem 0 .4rem}
+#saved ul{list-style:none;margin:0;padding:0}
+#saved li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:.3rem 0}
+#saved a{display:inline-flex;align-items:center;min-height:44px;overflow-wrap:anywhere}
+footer{padding-top:1rem;padding-bottom:3rem;color:var(--mute);font-size:.88rem}
+footer a{color:inherit}
+a{color:var(--acc)}
+.item a.name{color:var(--ink)}
+@media (max-width:540px){.item{grid-template-columns:1.8rem 1fr}.total{grid-column:2;text-align:left;margin-top:.5rem}.total strong{font-size:1.5rem}.deep{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media (forced-colors:active){.bars i::after{background:Highlight}.verdict{border-color:CanvasText}}
+</style>
+</head>
+<body>
+<a class="skip" href="#q">Skip to the search box</a>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7" fill="#3b4cca"/><path d="M4 17h6l3-8 5 15 3-7h7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    DevPulse
+  </div>
+</header>
+<main id="main">
+  <h1>Describe your problem. Get the right repo.</h1>
+  <p class="sub">Say what you need in plain words. DevPulse searches GitHub, reads each candidate, and ranks them by how well they fit and how healthy they are. Every claim is checked against the repo's own text.</p>
+
+  <noscript><p class="banner">DevPulse needs JavaScript to run searches. The same features are available through the API at <a href="/docs">/docs</a>.</p></noscript>
+
+  <form id="searchform" novalidate>
+    <label class="big" for="q">What are you trying to do?</label>
+    <textarea id="q" name="q" aria-describedby="qhelp" placeholder="I need a lightweight Python library to pull text out of scanned PDFs, and it has to run on Windows without a GPU." autocomplete="off"></textarea>
+    <p id="qhelp" class="meta" style="margin:.3rem 0 0">Tip: press Ctrl+Enter to search. Mention your language, platform and any limits. To check one repo, paste its link or owner/name.</p>
+
+    <details class="opts">
+      <summary>Add constraints (optional)</summary>
+      <fieldset>
+        <legend class="sr">Search constraints</legend>
+        <div class="grid">
+          <label class="f" for="lang">Language<input type="text" id="lang" placeholder="python"></label>
+          <label class="f" for="os">Must run on<input type="text" id="os" placeholder="windows"></label>
+          <label class="f" for="use">License use
+            <select id="use"><option value="">No preference</option><option value="personal">Personal project</option><option value="commercial_closed_source">Closed-source product</option><option value="open_source">Open-source project</option></select>
+          </label>
+          <label class="f" for="limit">Number of results
+            <select id="limit"><option>3</option><option selected>5</option><option>8</option></select>
+          </label>
+          <label class="f chk" for="nogpu"><input type="checkbox" id="nogpu"> No GPU available</label>
+        </div>
+      </fieldset>
+    </details>
+
+    <div class="row">
+      <button type="submit" class="go" id="go">Find repos</button>
+      <span class="sr" id="examples-label">Example searches</span>
+      <button type="button" class="chip" data-ex="A self-hosted tool to monitor website uptime with alerts">Uptime monitoring</button>
+      <button type="button" class="chip" data-ex="Open-source library to generate PDF invoices from JSON in Node.js">PDF invoices</button>
+      <button type="button" class="chip" data-ex="Beginner-friendly machine learning projects with good documentation">ML for beginners</button>
+    </div>
+  </form>
+
+  <p id="status" role="status" aria-live="polite"></p>
+  <section id="out" aria-labelledby="results-heading" aria-busy="false"></section>
+  <section id="saved" aria-labelledby="saved-heading" hidden><h2 id="saved-heading">Saved repos</h2><ul></ul><p class="meta">Kept in this browser only. No account needed.</p></section>
+</main>
+<footer>
+  <p>DevPulse reads public GitHub data and uses AI to judge fit, so treat results as a strong starting point and check the repo before you depend on it. API docs at <a href="/docs">/docs</a>.</p>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const status = (t, err) => { const el = $("#status"); el.textContent = t; el.className = err ? "err" : ""; };
+
+async function api(path, body) {
+  const r = await fetch("/api/v1" + path, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "Request failed (" + r.status + ")");
+  return j;
+}
+async function apiGet(path) {
+  const r = await fetch("/api/v1" + path);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof j.detail === "string" ? j.detail : "Request failed (" + r.status + ")");
+  return j;
+}
+
+let lastSearch = null;           // what to send to /share for the current results
+const picked = new Set();        // repos ticked for comparison
+
+// Saved repos live in this browser. Storage can be blocked, so every use is guarded.
+const SAVED_KEY = "devpulse-saved";
+let savedRepos = [];
+try { savedRepos = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]").filter(r => typeof r === "string"); } catch (_) {}
+const repoLink = repo => "/#r=" + repo;
+function showSaved() {
+  $("#saved").hidden = !savedRepos.length;
+  $("#saved ul").innerHTML = savedRepos.map(r => `<li><a href="${esc(repoLink(r))}">${esc(r)}</a><button type="button" data-remove="${esc(r)}">Remove<span class="sr"> ${esc(r)}</span></button></li>`).join("");
+}
+function setSaved(repo, keep) {
+  savedRepos = savedRepos.filter(r => r !== repo);
+  if (keep) savedRepos.unshift(repo);
+  try { localStorage.setItem(SAVED_KEY, JSON.stringify(savedRepos)); } catch (_) {}
+  showSaved();
+  document.querySelectorAll('button[data-act="save"]').forEach(b => { if (b.dataset.repo === repo) b.textContent = keep ? "Saved" : "Save"; });
+}
+
+const catList = sc => Object.values(sc).filter(c => c && typeof c === "object" && "score" in c);
+const bars = sc => `<ul class="bars">${catList(sc).map(c =>
+  `<li><span>${esc(c.name.replace(/ \(.*\)/, ""))}</span><i aria-hidden="true" style="--w:${c.score * 10}%"></i><b>${c.score}<span class="sr"> out of 10</span></b></li>`).join("")}</ul>
+  <details class="why-scores"><summary>Why these scores</summary><ul>${catList(sc).map(c =>
+    `<li><b>${esc(c.name.replace(/ \(.*\)/, ""))}:</b> ${esc(c.reasons.join("; ") || "no notes")}</li>`).join("")}</ul></details>`;
+
+function item(r) {
+  const m = r.metadata, fit = r.fit_score != null ? `fit ${r.fit_score} of 10` : "quality only";
+  const id = "deep-" + r.rank;
+  return `<li class="item" data-repo="${esc(m.full_name)}">
+    <div class="rank" aria-hidden="true">${r.rank}</div>
+    <div>
+      <a class="name" href="${esc(m.url)}" target="_blank" rel="noopener noreferrer"><span class="sr">Rank ${r.rank}: </span>${esc(m.full_name)}<span class="sr"> (opens GitHub in a new tab)</span></a>
+      <div class="meta">${m.stars.toLocaleString()} stars · ${esc(m.primary_language || "language n/a")} · ${esc(m.license || "no license")}</div>
+      <p class="why">${esc(r.why_it_fits)}</p>
+      ${r.evidence ? `<p class="evid ${r.evidence_verified ? "" : "no"}"><b>${r.evidence_verified ? "Found in its own text" : "Not found in its text"}:</b> “${esc(r.evidence)}”</p>` : ""}
+      ${r.constraint_flags.map(f => `<div class="flag">${esc(f)}</div>`).join("")}
+      ${bars(r.scores)}
+      <div class="acts">
+        <button type="button" data-act="deep" aria-expanded="false" aria-controls="${id}">Analyze in depth</button>
+        <button type="button" data-act="alt">Find alternatives</button>
+        <label class="cmp"><input type="checkbox" data-act="pick" ${picked.has(m.full_name) ? "checked" : ""}> Compare<span class="sr"> ${esc(m.full_name)}</span></label>
+      </div>
+    </div>
+    <div class="total"><strong>${r.final_score}<span class="sr"> out of 10</span></strong><span>${fit}${r.confidence ? " · " + esc(r.confidence) + " confidence" : ""}</span></div>
+    <div class="deep" id="${id}" hidden></div>
+  </li>`;
+}
+
+function summaryLine(res) {
+  const bits = [];
+  if (res.understood_as) bits.push("Understood as: " + esc(res.understood_as));
+  if (res.pool_size) bits.push("Screened " + res.pool_size + " repos, read " + res.analyzed + " in depth" +
+    (res.hidden_low_relevance ? ", hid " + res.hidden_low_relevance + " weak match" + (res.hidden_low_relevance > 1 ? "es" : "") : ""));
+  if (res.cached) bits.push("from cache");
+  return bits.length ? `<p class="meta">${bits.join(" · ")}</p>` : "";
+}
+
+const cmpBar = () => `<div id="cmpbar" hidden><button type="button" class="go" id="cmpgo" disabled>Compare selected</button><span id="cmpnote" class="meta" role="status"></span></div>`;
+const shareBar = (label) => `<div class="acts"><button type="button" data-share="search">${label}</button></div><div id="sharebox"></div>`;
+
+function focusResults() { const h = $("#results-heading"); if (h) h.focus(); }
+
+function render(res, title, opts = {}) {
+  picked.clear();
+  const n = res.results.length;
+  $("#out").innerHTML =
+    `<h2 id="results-heading" tabindex="-1">${esc(title || (n ? `${n} repo${n > 1 ? "s" : ""} found` : "No matches"))}</h2>` +
+    (opts.banner ? `<div class="banner">${opts.banner}</div>` : "") +
+    (res.clarifying_question ? `<div class="pick"><strong>To narrow this down</strong>${esc(res.clarifying_question)}</div>` : "") +
+    (res.top_pick_summary ? `<div class="pick"><strong>Where to start</strong>${esc(res.top_pick_summary)}</div>` : "") +
+    summaryLine(res) +
+    res.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join("") +
+    (n ? `<ol class="list">${res.results.map(item).join("")}</ol>` + cmpBar() + (opts.shareable === false ? "" : shareBar("Copy a share link")) : "");
+  status(n ? "" : "No repos matched. Try describing the problem differently.");
+  focusResults();
+}
+
+async function run(label, fn) {
+  const go = $("#go"); go.disabled = true; $("#out").setAttribute("aria-busy", "true"); status(label); $("#out").innerHTML = "";
+  try { await fn(); } catch (e) { status(e.message, true); } finally { go.disabled = false; $("#out").setAttribute("aria-busy", "false"); }
+}
+
+function currentSearch() {
+  const query = $("#q").value.trim();
+  const c = {language: $("#lang").value.trim() || null, os: $("#os").value.trim() || null, intended_use: $("#use").value || null, avoid_gpu: $("#nogpu").checked};
+  return {query, limit: +$("#limit").value, constraints: c};
+}
+
+$("#searchform").addEventListener("submit", e => {
+  e.preventDefault();
+  const req = currentSearch();
+  const repo = req.query.match(/^(?:https?:\/\/(?:www\.)?github\.com\/)?([A-Za-z0-9-]+\/[A-Za-z0-9._-]+?)(?:\.git)?\/?$/);
+  if (repo) return goTo("#r=" + repo[1]);
+  if (req.query.length < 3) return status("Describe your problem first.", true);
+  run("Searching GitHub, screening candidates, and reading the best ones. This takes 30 to 90 seconds…", async () => {
+    const res = await api("/search", req);
+    lastSearch = {kind: "search", query: req.query, limit: req.limit, constraints: req.constraints};
+    render(res);
+  });
+});
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => { $("#q").value = b.dataset.ex; $("#q").focus(); });
+$("#q").addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $("#searchform").requestSubmit(); } });
+
+const li = a => a && a.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "<p class='meta'>None found.</p>";
+const verdict = v => `<span class="${v === "ok" ? "ok" : v === "no" ? "bad" : ""}">${esc(v)}</span>`;
+const hrs = h => h == null ? "not enough data" : h < 1 ? "under an hour" : h < 48 ? `about ${Math.round(h)} hours` : `about ${Math.round(h / 24)} days`;
+
+function deep(a) {
+  const s = a.setup, d = a.dependencies, l = a.license_guide, mt = a.maintenance, p = a.privacy, r = a.report;
+  const rec = a.recommendation, rs = a.responsiveness, sc = a.scorecard;
+  const worst = sc ? [...sc.checks].sort((x, y) => x.score - y.score).slice(0, 3) : [];
+  return `${rec ? `<h3>Verdict</h3><p><span class="verdict">${esc(rec.label)}</span></p>${li(rec.reasons)}${rec.best_for.length ? `<p class="meta">Best for: ${esc(rec.best_for.join(", "))}</p>` : ""}` : ""}
+  <h3>Summary</h3><p>${esc(r.executive_summary)}</p><p><b>Recommendation:</b> ${esc(r.recommendation)}</p>
+  <h3>Strengths</h3>${li(r.advantages)}<h3>Weaknesses</h3>${li(r.disadvantages)}
+  ${s ? `<h3>Setup: ${esc(s.difficulty)}${s.estimated_minutes ? ", about " + s.estimated_minutes + " min" : ""}</h3>
+    ${s.required_software.length ? `<p class="meta">Needs: ${esc(s.required_software.join(", "))}${s.external_services.length ? " · services: " + esc(s.external_services.join(", ")) : ""}</p>` : ""}
+    ${s.install_steps.length ? `<ol>${s.install_steps.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+    ${s.common_errors.length ? `<p><b>Likely snags</b></p><ul>${s.common_errors.map(e => `<li>${esc(e.error)}. Fix: ${esc(e.fix)}</li>`).join("")}</ul>` : ""}
+    <p class="meta">Based on: ${esc(s.grounded_in.join(", "))}</p>` : `<h3>Setup</h3><p class="meta">Not analyzed (no LLM configured or no README).</p>`}
+  ${d ? `<h3>Dependencies</h3><p>${d.total} found. ${d.vulnerable.length ? `<span class="bad">${d.vulnerable.length} with known vulnerabilities: ${esc(d.vulnerable.map(v => v.name + " " + v.version).join(", "))}</span>` : d.osv_available ? `<span class="ok">No known vulnerabilities</span> in ${d.checked_for_vulnerabilities} checked.` : "Vulnerability check unavailable."}</p>` : ""}
+  <h3>Security scan (OpenSSF Scorecard)</h3>${sc ? `<p><b>${sc.score} out of 10</b>${sc.date ? ` (scanned ${esc(sc.date)})` : ""}</p>${worst.length ? `<p class="meta">Weakest checks: ${esc(worst.map(c => `${c.name} ${c.score}/10`).join(", "))}</p>` : ""}` : "<p class='meta'>This repo has not been scanned by OpenSSF Scorecard.</p>"}
+  ${p ? `<h3>Privacy</h3>${p.indicators.length ? li(p.indicators) : "<p class='meta'>No telemetry indicators found (heuristic).</p>"}` : ""}
+  <h3>License</h3><p>${esc(l.summary)}</p><p class="meta">Personal ${verdict(l.personal)} · closed-source ${verdict(l.commercial_closed_source)} · open-source ${verdict(l.open_source_derivative)}. ${esc(l.disclaimer)}</p>
+  ${mt ? `<h3>Maintenance</h3><p>Forecast: <b>${esc(mt.forecast)}</b> (${esc(mt.trend)})${mt.bus_factor ? `, bus factor ${mt.bus_factor}` : ""}.</p>` : ""}
+  ${rs && (rs.median_pr_close_hours != null || rs.median_issue_close_hours != null) ? `<h3>How fast maintainers respond</h3><p>Pull requests close in ${hrs(rs.median_pr_close_hours)} (median of the last ${rs.sample_prs}), issues in ${hrs(rs.median_issue_close_hours)} (last ${rs.sample_issues}).${rs.pr_merge_rate != null ? ` ${Math.round(rs.pr_merge_rate * 100)}% of closed pull requests were merged.` : ""}</p>` : ""}`;
+}
+
+const guideHtml = g => `<h3>In plain words</h3><p>${esc(g.what_it_does)}</p>
+  <p class="meta">Who it's for: ${esc(g.who_its_for)} Difficulty for beginners: <b>${esc(g.difficulty_for_beginners)}</b></p>
+  <h3>Know this first</h3>${li(g.prerequisites)}<h3>Topics to learn</h3>${li(g.learn_first)}
+  <h3>Step by step</h3><ol>${g.steps.map(x => `<li><b>${esc(x.title)}</b>. ${esc(x.explanation)}</li>`).join("")}</ol>
+  <h3>Common mistakes</h3>${li(g.common_mistakes)}<h3>Verdict</h3><p>${esc(g.verdict)}</p>`;
+
+const reportActs = repo => `<div class="acts">
+    <button type="button" data-act="guide" aria-expanded="false">Explain for beginners</button>
+    <button type="button" data-act="export">Download report (.md)</button>
+    <button type="button" data-act="save" data-repo="${esc(repo)}">${savedRepos.includes(repo) ? "Saved" : "Save"}</button>
+    <button type="button" data-act="badge">README badge</button>
+    <button type="button" data-share="analysis" data-repo="${esc(repo)}">Copy a share link</button></div><div class="sharebox-slot"></div><div class="guide" hidden></div>`;
+
+function badge(row) {
+  const repo = row.dataset.repo, img = location.origin + "/api/v1/badge/" + repo + ".svg";
+  const code = `[![DevPulse score](${img})](${location.origin}${repoLink(repo)})`;
+  const box = row.querySelector(".sharebox-slot");
+  box.innerHTML = `<p><img src="${esc(img)}" alt="DevPulse badge for ${esc(repo)}" height="20"></p><label class="sharebox"><span>Paste this into your README</span><input type="text" readonly value="${esc(code)}"></label>`;
+  const input = box.querySelector("input"); input.focus(); input.select();
+}
+
+async function guide(row, btn) {
+  const box = row.querySelector(".guide");
+  if (!box.hidden) { box.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+  btn.disabled = true; btn.textContent = "Writing…";
+  try { box.innerHTML = guideHtml(await api("/beginner", {repo: row.dataset.repo})); }
+  catch (e) { box.innerHTML = `<span class="bad">${esc(e.message)}</span>`; }
+  box.hidden = false; btn.disabled = false; btn.textContent = "Explain for beginners"; btn.setAttribute("aria-expanded", "true");
+}
+
+async function download(repo, btn) {
+  btn.disabled = true;
+  try {
+    const r = await fetch("/api/v1/export", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({repo})});
+    if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || "Export failed");
+    const url = URL.createObjectURL(await r.blob());
+    Object.assign(document.createElement("a"), {href: url, download: repo.replace("/", "-") + "-report.md"}).click();
+    URL.revokeObjectURL(url);
+    status("Report downloaded.");
+  } catch (e) { status(e.message, true); }
+  btn.disabled = false;
+}
+
+async function shareLink(body, btn) {
+  btn.disabled = true;
+  try {
+    const res = await api("/share", body);
+    const url = location.origin + "/#s=" + res.id;
+    const box = btn.closest(".acts").nextElementSibling;
+    box.innerHTML = `<label class="sharebox"><span class="sr">Share link</span><input type="text" readonly value="${esc(url)}"></label>`;
+    const input = box.querySelector("input"); input.focus(); input.select();
+    let copied = false;
+    try { await navigator.clipboard.writeText(url); copied = true; } catch (_) {}
+    status(copied ? "Link copied to your clipboard." : "Link ready. Copy it from the box.");
+  } catch (e) { status(e.message, true); }
+  btn.disabled = false;
+}
+
+const CMP_ROWS = [["overall", "Overall"], ["popularity", "Popularity"], ["documentation", "Documentation"], ["maintenance", "Maintenance"],
+  ["security", "Security"], ["easiest_setup", "Setup ease"], ["best_privacy", "Privacy"], ["most_deployable", "Deployability"]];
+const scoreOf = (r, k) => ({overall: r.scores.overall, popularity: r.scores.popularity.score, documentation: r.scores.documentation.score,
+  maintenance: r.scores.maintenance.score, security: r.scores.security.score, easiest_setup: r.scores.setup_complexity?.score,
+  best_privacy: r.scores.privacy?.score, most_deployable: r.scores.deployment_readiness?.score})[k];
+
+function compareTable(c) {
+  const head = c.repos.map(r => `<th scope="col">${esc(r.metadata.full_name)}</th>`).join("");
+  const rows = CMP_ROWS.map(([k, label]) => `<tr><th scope="row">${label}</th>${c.repos.map(r => {
+    const v = scoreOf(r, k), best = c.best_for[k] === r.metadata.full_name;
+    return `<td class="${best ? "best" : ""}">${v == null ? "n/a" : v}${best ? " (best)" : ""}</td>`; }).join("")}</tr>`).join("");
+  const verdictRow = `<tr><th scope="row">Verdict</th>${c.repos.map(r => `<td>${esc(r.recommendation?.label || "n/a")}</td>`).join("")}</tr>`;
+  return `<h2 id="results-heading" tabindex="-1">Comparison</h2><p class="pick"><strong>Overall winner</strong>${esc(c.overall_winner)}</p>
+    <div class="tablewrap"><table><caption>Scores out of 10. The best score in each row is marked.</caption><thead><tr><th scope="col">Category</th>${head}</tr></thead><tbody>${rows}${verdictRow}</tbody></table></div>`;
+}
+
+function updateCmp() {
+  const bar = $("#cmpbar"); if (!bar) return;
+  const n = picked.size;
+  bar.hidden = n === 0;
+  $("#cmpgo").disabled = n < 2 || n > 4;
+  $("#cmpnote").textContent = n < 2 ? "Pick at least 2 repos to compare." : n > 4 ? "Pick at most 4." : `${n} selected.`;
+}
+
+$("#out").addEventListener("change", e => {
+  const box = e.target.closest('input[data-act="pick"]'); if (!box) return;
+  const repo = box.closest(".item").dataset.repo;
+  box.checked ? picked.add(repo) : picked.delete(repo);
+  updateCmp();
+});
+
+$("#out").addEventListener("click", async e => {
+  const share = e.target.closest("button[data-share]");
+  if (share) {
+    if (share.dataset.share === "analysis") return shareLink({kind: "analysis", repo: share.dataset.repo}, share);
+    if (!lastSearch) return status("Run a search first.", true);
+    return shareLink(lastSearch, share);
+  }
+  if (e.target.id === "cmpgo") {
+    const repos = [...picked];
+    return run("Comparing " + repos.length + " repos…", async () => {
+      const c = await api("/compare", {repos});
+      $("#out").innerHTML = compareTable(c); status(""); focusResults();
+    });
+  }
+  const btn = e.target.closest("button[data-act]"); if (!btn) return;
+  const row = btn.closest(".item"), repo = row.dataset.repo, panel = row.querySelector(".deep");
+  if (btn.dataset.act === "export") return download(repo, btn);
+  if (btn.dataset.act === "guide") return guide(row, btn);
+  if (btn.dataset.act === "badge") return badge(row);
+  if (btn.dataset.act === "save") return setSaved(repo, !savedRepos.includes(repo));
+  if (btn.dataset.act === "alt")
+    return run("Looking for alternatives to " + repo + "…", async () => {
+      lastSearch = null; render(await api("/alternatives", {repo, limit: 5}), "Alternatives to " + repo, {shareable: false});
+    });
+  if (!panel.hidden) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); return; }
+  btn.disabled = true; btn.textContent = "Analyzing…"; status("Reading " + repo + " in depth…");
+  try {
+    panel.innerHTML = deep(await api("/analyze", {repo})) + reportActs(repo);
+    panel.hidden = false; btn.setAttribute("aria-expanded", "true"); status("");
+  } catch (err) { panel.innerHTML = `<span class="bad">${esc(err.message)}</span>`; panel.hidden = false; status(""); }
+  btn.disabled = false; btn.textContent = "Analyze in depth";
+});
+
+// Shared links: /#s=<id> opens a frozen result without running anything.
+async function openShared() {
+  const m = location.hash.match(/^#s=([\w-]{4,16})$/); if (!m) return;
+  $("#out").setAttribute("aria-busy", "true"); status("Opening shared result…");
+  try {
+    const v = await apiGet("/shared/" + m[1]);
+    const when = new Date(v.created_at).toLocaleDateString();
+    const banner = `This is a saved snapshot from ${esc(when)}. <a href="/">Start your own search</a>.`;
+    if (v.kind === "search") return render(v.search, "Shared search results", {banner, shareable: false});
+    const a = v.analysis;
+    $("#out").innerHTML = `<h2 id="results-heading" tabindex="-1">${esc(a.metadata.full_name)}</h2><div class="banner">${banner}</div><div class="deep">${deep(a)}</div>`;
+    status(""); focusResults();
+  } catch (e) { status(e.message, true); } finally { $("#out").setAttribute("aria-busy", "false"); }
+}
+// Repo links: /#r=owner/name opens the full report. Badges and saved repos point here.
+function openRepo() {
+  const m = location.hash.match(/^#r=([A-Za-z0-9-]+\/[A-Za-z0-9._-]+)$/); if (!m) return;
+  run("Reading " + m[1] + " in depth. This can take a minute…", async () => {
+    const a = await api("/analyze", {repo: m[1]}), repo = a.metadata.full_name;
+    $("#out").innerHTML = `<h2 id="results-heading" tabindex="-1">${esc(repo)}</h2>
+      <p class="meta">${a.metadata.stars.toLocaleString()} stars · overall score ${a.scores.overall} out of 10 · <a href="${esc(a.metadata.url)}" target="_blank" rel="noopener noreferrer">Open on GitHub</a></p>
+      <div class="item" data-repo="${esc(repo)}" style="display:block">${bars(a.scores)}<div class="deep">${deep(a)}${reportActs(repo)}</div></div>`;
+    status(""); focusResults();
+  });
+}
+function goTo(hash) { if (location.hash === hash) openRepo(); else location.hash = hash; }
+$("#saved").addEventListener("click", e => { const b = e.target.closest("[data-remove]"); if (b) setSaved(b.dataset.remove, false); });
+window.addEventListener("hashchange", () => { openShared(); openRepo(); });
+showSaved(); openShared(); openRepo();
+</script>
+</body>
+</html>

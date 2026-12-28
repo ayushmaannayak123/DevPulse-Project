@@ -4,6 +4,9 @@
 
 Every tool call in this project genuinely hits `api.github.com`. No mock data — real responses, real rate limits, real error handling.
 
+> **Looking for the web app?** [`web/`](web/) is DevPulse as a product: describe a problem and get ranked, evidence-checked
+> GitHub repos. It has its own [README](web/README.md) and runs separately from the agent code below.
+
 ## What this demonstrates
 
 | Protocol / Framework | Problem it solves | Where it lives |
