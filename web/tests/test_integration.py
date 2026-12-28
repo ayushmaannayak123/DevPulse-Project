@@ -1,4 +1,6 @@
 """End-to-end tests: the real FastAPI app, real pipelines and real caching, with GitHub and the LLM faked (see fakes.py)."""
+import uuid
+
 import httpx
 import pytest
 
@@ -52,13 +54,14 @@ def test_search_cache_and_degraded(client):
     assert again["cached"] is True and len(CALLS) == n_calls         # zero GitHub calls on a cache hit
     assert [x["metadata"]["full_name"] for x in again["results"]] == [x["metadata"]["full_name"] for x in first["results"]]
 
+    query = f"a different degraded query {uuid.uuid4().hex}"            # new every run, so a reused database is fine
     LLM_MODE["fail"] = True                                         # degraded answers are labelled and NOT cached
-    d = search(client, query="a different degraded query").json()
+    d = search(client, query=query).json()
     assert d["degraded"] is True and d["results"]
     assert any(w.startswith("Couldn't") for w in d["warnings"])
     assert all(x["evidence"] is None for x in d["results"])
     LLM_MODE["fail"] = False
-    again = client.post("/api/v1/search", json={"query": "a different degraded query", "limit": 3}).json()
+    again = client.post("/api/v1/search", json={"query": query, "limit": 3}).json()
     assert again["cached"] is False
 
 

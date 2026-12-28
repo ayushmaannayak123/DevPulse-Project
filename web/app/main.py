@@ -11,7 +11,7 @@ from fastapi.responses import FileResponse
 from app.api.routes import router
 from app.config import get_settings
 from app import metering
-from app.db import async_session_maker, init_db
+from app.db import async_session_maker, engine, init_db
 from app.services.cache import prune_cache
 from app.services.github_client import GitHubClient
 
@@ -26,6 +26,7 @@ async def lifespan(app: FastAPI):
     async with async_session_maker() as session:
         await prune_cache(session)
     yield
+    await engine.dispose()
     await GitHubClient.close_shared()
 
 
